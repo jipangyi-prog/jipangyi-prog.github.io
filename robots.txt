@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://jipangyi-prog.github.io/sitemap.xml

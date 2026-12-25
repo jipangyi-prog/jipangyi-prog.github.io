@@ -1,0 +1,398 @@
+[
+ {
+  "id": "q0",
+  "image": "img/c13.webp",
+  "caption": "창가에서 바라보는 들녘",
+  "place": "",
+  "group": "",
+  "video": "",
+  "focus": ""
+ },
+ {
+  "id": "q1",
+  "image": "img/ch-valley.webp",
+  "caption": "산 아래 들녘",
+  "place": "",
+  "group": "",
+  "video": "",
+  "focus": ""
+ },
+ {
+  "id": "q2",
+  "image": "img/film-tree.webp",
+  "caption": "십자가 앞의 성탄 나무 (영상)",
+  "place": "",
+  "group": "",
+  "video": "media/film-tree.mp4",
+  "focus": ""
+ },
+ {
+  "id": "q3",
+  "image": "img/film-chapel.webp",
+  "caption": "비 오는 날의 예배당과 둘레 (영상)",
+  "place": "",
+  "group": "",
+  "video": "media/film-chapel.mp4",
+  "focus": ""
+ },
+ {
+  "id": "p09",
+  "image": "img/pastor.webp",
+  "caption": "말씀을 전하는 모습",
+  "place": "pastor",
+  "group": "",
+  "video": "",
+  "focus": "전체"
+ },
+ {
+  "id": "p10",
+  "image": "img/p-veg.webp",
+  "caption": "채소를 앞에 둔 강단",
+  "place": "pastor",
+  "group": "",
+  "video": "",
+  "focus": "50% 25%"
+ },
+ {
+  "id": "p11",
+  "image": "img/p-hands.webp",
+  "caption": "두 손을 펴고 말씀을 전하는 모습",
+  "place": "pastor",
+  "group": "",
+  "video": "",
+  "focus": "50% 40%"
+ },
+ {
+  "id": "p12",
+  "image": "img/p-face.webp",
+  "caption": "강단에 선 모습",
+  "place": "pastor",
+  "group": "",
+  "video": "",
+  "focus": "50% 35%"
+ },
+ {
+  "id": "p13",
+  "image": "img/draw.webp",
+  "caption": "마이크를 들고 말하는 모습 그림",
+  "place": "pastor",
+  "group": "",
+  "video": "",
+  "focus": "전체"
+ },
+ {
+  "id": "p14",
+  "image": "img/ch-cross.webp",
+  "caption": "말씀 벽과 십자가",
+  "place": "about",
+  "group": "",
+  "video": "",
+  "focus": ""
+ },
+ {
+  "id": "p15",
+  "image": "img/ch-hands.webp",
+  "caption": "십자가 앞에 무릎 꿇고 손을 얹은 두 사람",
+  "place": "about",
+  "group": "",
+  "video": "",
+  "focus": ""
+ },
+ {
+  "id": "p16",
+  "image": "img/ch-night.webp",
+  "caption": "불을 켠 십자가와 예배당",
+  "place": "about",
+  "group": "",
+  "video": "",
+  "focus": "50% 45%"
+ },
+ {
+  "id": "p17",
+  "image": "img/ch-anniv.webp",
+  "caption": "창립 3주년 감사예배를 드린 예배당",
+  "place": "about",
+  "group": "",
+  "video": "",
+  "focus": "50% 30%"
+ },
+ {
+  "id": "p19",
+  "image": "img/film-tree.webp",
+  "caption": "십자가 앞의 성탄 나무 (영상)",
+  "place": "about",
+  "group": "",
+  "video": "media/film-tree.mp4",
+  "focus": "50% 40%"
+ },
+ {
+  "id": "p20",
+  "image": "img/film-chapel.webp",
+  "caption": "비 오는 날의 예배당과 둘레 (영상)",
+  "place": "about",
+  "group": "",
+  "video": "media/film-chapel.mp4",
+  "focus": "50% 35%"
+ },
+ {
+  "id": "p21",
+  "image": "img/ch-gate.webp",
+  "caption": "좁은문 아래에 앉은 모습",
+  "place": "about",
+  "group": "",
+  "video": "",
+  "focus": ""
+ },
+ {
+  "id": "p22",
+  "image": "img/ch-home-air.webp",
+  "caption": "하늘에서 본 번덕뜰",
+  "place": "about",
+  "group": "",
+  "video": "",
+  "focus": "50% 60%"
+ },
+ {
+  "id": "p23",
+  "image": "img/ch-air.webp",
+  "caption": "하늘에서 본 마을",
+  "place": "about",
+  "group": "",
+  "video": "",
+  "focus": ""
+ },
+ {
+  "id": "p31",
+  "image": "img/c07.webp",
+  "caption": "마당의 거위들",
+  "place": "camp",
+  "group": "동물 친구들",
+  "video": "",
+  "focus": "50% 85%"
+ },
+ {
+  "id": "p33",
+  "image": "img/c16.webp",
+  "caption": "거위와 양",
+  "place": "camp",
+  "group": "동물 친구들",
+  "video": "",
+  "focus": "50% 15%"
+ },
+ {
+  "id": "p34",
+  "image": "img/c18.webp",
+  "caption": "기니피그에게 손 내밀기",
+  "place": "camp",
+  "group": "동물 친구들",
+  "video": "",
+  "focus": "50% 40%"
+ },
+ {
+  "id": "p40",
+  "image": "img/film-piglet.webp",
+  "caption": "아기 돼지 (영상)",
+  "place": "camp",
+  "group": "동물 친구들",
+  "video": "media/film-piglet.mp4",
+  "focus": "50% 45%"
+ },
+ {
+  "id": "p49",
+  "image": "img/c22.webp",
+  "caption": "숯불 위의 고기",
+  "place": "camp",
+  "group": "식사",
+  "video": "",
+  "focus": "50% 50%"
+ },
+ {
+  "id": "p52",
+  "image": "img/film-table.webp",
+  "caption": "함께 차린 저녁상 (영상)",
+  "place": "camp",
+  "group": "식사",
+  "video": "media/film-table.mp4",
+  "focus": ""
+ },
+ {
+  "id": "p55",
+  "image": "img/c13.webp",
+  "caption": "창가에서 차 한 잔",
+  "place": "camp",
+  "group": "자연",
+  "video": "",
+  "focus": ""
+ },
+ {
+  "image": "img/p-gallery.webp",
+  "caption": "손을 펴고 말씀을 전하는 모습",
+  "place": "card",
+  "group": "",
+  "video": "",
+  "focus": "",
+  "id": "p58"
+ },
+ {
+  "image": "img/c13.webp",
+  "caption": "창가에서 바라보는 들녘",
+  "place": "head-about",
+  "group": "",
+  "video": "",
+  "focus": "",
+  "id": "p59"
+ },
+ {
+  "image": "img/chapel-dawn.webp",
+  "caption": "번덕뜰",
+  "place": "head-worship",
+  "group": "",
+  "video": "",
+  "focus": "",
+  "id": "p60"
+ },
+ {
+  "image": "img/ch-night9.webp",
+  "caption": "불 켜진 예배당",
+  "place": "head-offering",
+  "group": "",
+  "video": "",
+  "focus": "",
+  "id": "p61"
+ },
+ {
+  "image": "img/p-gallery.webp",
+  "caption": "말씀을 전하는 모습",
+  "place": "head-tv",
+  "group": "",
+  "video": "",
+  "focus": "",
+  "id": "p62"
+ },
+ {
+  "image": "img/ch-night.webp",
+  "caption": "어두운 예배당의 십자가",
+  "place": "head-bible",
+  "group": "",
+  "video": "",
+  "focus": "",
+  "id": "p63"
+ },
+ {
+  "image": "img/ch-anniv.webp",
+  "caption": "창립 감사예배를 드린 예배당",
+  "place": "head-bulletin",
+  "group": "",
+  "video": "",
+  "focus": "",
+  "id": "p64"
+ },
+ {
+  "image": "img/ch-valley.webp",
+  "caption": "산 아래 들녘",
+  "place": "head-camp",
+  "group": "",
+  "video": "",
+  "focus": "",
+  "id": "p65"
+ },
+ {
+  "image": "img/ch-valley.webp",
+  "caption": "산 아래 들녘",
+  "place": "head-news",
+  "group": "",
+  "video": "",
+  "focus": "",
+  "id": "p66"
+ },
+ {
+  "image": "img/ch-gate.webp",
+  "caption": "좁은문 아래에 앉은 모습",
+  "place": "head-way",
+  "group": "",
+  "video": "",
+  "focus": "",
+  "id": "p67"
+ },
+ {
+  "image": "img/ch-sunset.webp",
+  "caption": "해 질 녘 하늘",
+  "place": "head-welcome",
+  "group": "",
+  "video": "",
+  "focus": "",
+  "id": "p68"
+ },
+ {
+  "image": "img/ch-sunset.webp",
+  "caption": "해 질 녘 하늘",
+  "place": "head-confirmed",
+  "group": "",
+  "video": "",
+  "focus": "",
+  "id": "p69"
+ },
+ {
+  "image": "img/ch-air.webp",
+  "caption": "하늘에서 본 마을",
+  "place": "head-privacy",
+  "group": "",
+  "video": "",
+  "focus": "",
+  "id": "p70"
+ },
+ {
+  "image": "img/ch-air.webp",
+  "caption": "하늘에서 본 마을",
+  "place": "head-apply",
+  "group": "",
+  "video": "",
+  "focus": "",
+  "id": "p71"
+ },
+ {
+  "image": "img/ch-home-air.webp",
+  "caption": "하늘에서 본 번덕뜰",
+  "place": "head-consent",
+  "group": "",
+  "video": "",
+  "focus": "",
+  "id": "p72"
+ },
+ {
+  "image": "img/c07.webp",
+  "caption": "마당의 거위들",
+  "place": "head-campnews",
+  "group": "",
+  "video": "",
+  "focus": "",
+  "id": "p73"
+ },
+ {
+  "image": "img/ch-anniv.webp",
+  "caption": "창립 감사예배를 드린 예배당",
+  "place": "head-study",
+  "group": "",
+  "video": "",
+  "focus": "",
+  "id": "p74"
+ },
+ {
+  "image": "img/ch-hands.webp",
+  "caption": "십자가 앞에 무릎 꿇고 손을 얹은 두 사람",
+  "place": "head-counsel",
+  "group": "",
+  "video": "",
+  "focus": "",
+  "id": "p75"
+ },
+ {
+  "image": "img/ch-cross.webp",
+  "caption": "말씀 벽과 십자가",
+  "place": "head-theology",
+  "group": "",
+  "video": "",
+  "focus": "",
+  "id": "h-theology"
+ }
+]

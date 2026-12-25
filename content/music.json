@@ -1,0 +1,26 @@
+[
+ {
+  "id": "mu1",
+  "page": "index",
+  "title": "내 주의 보혈은",
+  "file": "media/music-home.mp3",
+  "volume": 35,
+  "on": true
+ },
+ {
+  "id": "mu2",
+  "page": "about",
+  "title": "내 주의 나라와",
+  "file": "media/music-about.mp3",
+  "volume": 35,
+  "on": true
+ },
+ {
+  "id": "mu3",
+  "page": "camp",
+  "title": "번덕뜰 소풍",
+  "file": "media/music-camp.mp3",
+  "volume": 35,
+  "on": true
+ }
+]

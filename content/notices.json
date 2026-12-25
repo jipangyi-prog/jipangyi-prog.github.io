@@ -1,0 +1,13 @@
+[
+ {
+  "id": "s01",
+  "title": "성탄 메시지",
+  "video": "media/notice-xmas.mp4",
+  "image": "img/notice-xmas.webp",
+  "text": "",
+  "link": "",
+  "since": "",
+  "until": "2026-12-31",
+  "on": true
+ }
+]

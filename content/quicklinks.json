@@ -1,0 +1,37 @@
+[
+ {
+  "id": "q01",
+  "label": "새가족 안내",
+  "url": "welcome.html"
+ },
+ {
+  "id": "q02",
+  "label": "캠프 신청",
+  "url": "apply.html"
+ },
+ {
+  "id": "q03",
+  "label": "참가 확정자",
+  "url": "confirmed.html"
+ },
+ {
+  "id": "q04",
+  "label": "말씀읽기",
+  "url": "bible.html"
+ },
+ {
+  "id": "q06",
+  "label": "온라인 헌금 안내",
+  "url": "offering.html"
+ },
+ {
+  "id": "q07",
+  "label": "금주의 주보",
+  "url": "bulletin.html"
+ },
+ {
+  "id": "q08",
+  "label": "개인정보처리방침",
+  "url": "privacy.html"
+ }
+]

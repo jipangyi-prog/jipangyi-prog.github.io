@@ -1,0 +1,34 @@
+[
+ {
+  "id": "c11",
+  "title": "함께 차린 식탁",
+  "date": "2026-08-27",
+  "dateKind": "photo",
+  "camp": "family",
+  "text": "고기를 굽고 버섯을 다듬어 상을 차렸습니다.",
+  "photos": [
+   "img/film-table.webp",
+   "img/c22.webp"
+  ],
+  "youtube": "",
+  "video": "media/film-table.mp4",
+  "featured": false,
+  "focus": ""
+ },
+ {
+  "id": "c14",
+  "title": "동물 친구들",
+  "date": "2026-08-27",
+  "dateKind": "photo",
+  "camp": "family",
+  "text": "친칠라, 기니피그, 미어캣, 앵무새와 만났습니다.",
+  "photos": [
+   "img/c18.webp",
+   "img/c07.webp"
+  ],
+  "youtube": "",
+  "video": "",
+  "featured": true,
+  "focus": "50% 55%"
+ }
+]

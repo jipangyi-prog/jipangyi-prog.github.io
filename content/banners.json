@@ -1,0 +1,67 @@
+[
+ {
+  "id": "b01",
+  "title": "번덕뜰교회에 오신 것을 환영합니다",
+  "kicker": "",
+  "sub": "지리산 자락의 교회",
+  "image": "img/ch-cross.webp",
+  "image2": "img/pastor.webp",
+  "image3": "img/ch-hands.webp",
+  "effect": "wipe",
+  "link": "about.html",
+  "since": "",
+  "until": ""
+ },
+ {
+  "id": "b02",
+  "title": "하나님이 기뻐하신 사람들",
+  "kicker": "성탄절 예배 · 12월 25일(금) 오전 10:30",
+  "sub": "누가복음 2:8~14",
+  "image": "img/ch-gate.webp",
+  "image2": "img/hero-christmas.webp",
+  "image3": "img/ch-night.webp",
+  "effect": "slide",
+  "link": "news.html",
+  "since": "",
+  "until": "2026-12-25"
+ },
+ {
+  "id": "b04",
+  "title": "번덕뜰캠프",
+  "kicker": "",
+  "sub": "",
+  "image": "img/c16.webp",
+  "image2": "img/film-piglet.webp",
+  "image3": "img/c07.webp",
+  "effect": "mist",
+  "link": "camp.html",
+  "since": "",
+  "until": ""
+ },
+ {
+  "id": "b05",
+  "title": "지리산 자락에서",
+  "kicker": "",
+  "sub": "",
+  "image": "img/ch-night9.webp",
+  "image2": "img/ch-sunset.webp",
+  "image3": "img/ch-air.webp",
+  "effect": "slide",
+  "link": "way.html",
+  "since": "",
+  "until": ""
+ },
+ {
+  "id": "b07",
+  "title": "좁은문",
+  "kicker": "",
+  "sub": "",
+  "image": "img/ch-anniv.webp",
+  "image2": "img/ch-gate.webp",
+  "image3": "img/ch-home-air.webp",
+  "effect": "wipe",
+  "link": "about.html",
+  "since": "2026-12-26",
+  "until": ""
+ }
+]

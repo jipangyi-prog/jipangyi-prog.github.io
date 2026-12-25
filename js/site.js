@@ -66,6 +66,23 @@
   function campNews() { return list("campnews").sort(function (a, b) { return f("campnews", b, "date").localeCompare(f("campnews", a, "date")); }); }
   function videos() { return list("videos").sort(function (a, b) { return f("videos", b, "date").localeCompare(f("videos", a, "date")); }); }
   function paras(text) { return String(text || "").split(/\n+/).filter(Boolean).map(function (t) { return h("p", { text: t }); }); }
+  /* the greeting: a blank line starts a paragraph, one sentence a line; the first line and the invitation are bold */
+  function greeting(text) {
+    return h("div", { "class": "greet" }, String(text || "").split(/\n\s*\n/).filter(Boolean).map(function (para, i) {
+      return h("p", {}, para.split("\n").filter(Boolean).map(function (line, j) {
+        var strong = (i === 0 && j === 0) || /오십시오\.$/.test(line);
+        return h(strong ? "strong" : "span", { text: line + " " });
+      }));
+    }));
+  }
+  /* the denomination, set like its own logo: colour mark, then the three lines; with an address the whole is one link */
+  function denomination() {
+    var pre = f("site", S, "denominationPrefix"), name = f("site", S, "denomination"), en = f("site", S, "denominationEnglish"), url = f("site", S, "denominationUrl");
+    var mark = img(f("site", S, "denominationMark"), "", false);
+    var words = h("span", { "class": "dtext" }, pre ? h("span", { "class": "dpre", text: pre }) : null, h("b", { text: name }),
+      en ? h("span", { "class": "den", lang: "en", text: en }) : null, url ? h("small", { text: "교단 홈페이지 열기" }) : null);
+    return url && link(url) ? h("p", {}, A(url, { "class": "denom", target: "_blank", rel: "noopener", title: "교단 홈페이지 열기" }, mark, words)) : h("p", { "class": "denom" }, mark, words);
+  }
   function mask(n) { n = String(n || "").replace(/\s/g, ""); return n ? n.charAt(0) + "○○".slice(0, Math.max(1, Math.min(2, n.length - 1))) : ""; }
   function addDays(d, n) { var t = new Date(d + "T00:00:00Z"); t.setUTCDate(t.getUTCDate() + n); return t.toISOString().slice(0, 10); }
   var PAGEOF = { family: "camp.html", healing: "healing.html" };
@@ -543,9 +560,9 @@
       btn.textContent = on ? "♪ 음악 끄기" : "♪ 음악";
     }
     function stop() { clearInterval(fade); if (audio) audio.pause(); show(false); }
-    function loud() { return [].some.call(document.querySelectorAll("video"), function (v) { return !v.paused && !v.muted; }); }
+    function loud() { return [].some.call(document.querySelectorAll("video"), function (v) { return !v.paused && (!v.muted || v.classList.contains("pagemovie")); }); }
     function quiet() {                                   /* the button was pressed: every other sound stops first */
-      [].forEach.call(document.querySelectorAll("video"), function (v) { if (!v.muted) v.pause(); });
+      [].forEach.call(document.querySelectorAll("video"), function (v) { if (!v.muted || v.classList.contains("pagemovie")) v.pause(); });
       [].forEach.call(document.querySelectorAll("iframe"), function (i) { if (/youtube/.test(i.src)) i.src = i.src.replace(/([?&])autoplay=1&?/, "$1"); });
     }
     function start() {
@@ -580,7 +597,7 @@
       start().catch(function () { show(false); });
     });
     function hush() { unwait(); stop(); }
-    function film(ev) { var v = ev.target; if (v && v.tagName === "VIDEO" && !v.paused && !v.muted) hush(); }
+    function film(ev) { var v = ev.target; if (v && v.tagName === "VIDEO" && !v.paused) { if (!v.muted) hush(); else if (v.classList.contains("pagemovie") && playing) stop(); } }
     document.addEventListener("play", film, true);
     document.addEventListener("volumechange", film, true);
     document.addEventListener("bdt-sound", hush);
@@ -625,11 +642,13 @@
   };
   P.about = function (m) {
     add(m, head("교회소개"));
+    var about = movie(f("site", S, "aboutFilm"), f("site", S, "aboutFilmPoster"), f("site", S, "name") + " 영상");
+    if (about) add(m, sect("", "movie", about));
     add(m, sect("인사말", "greeting", h("div", { "class": "split" }, rowsOf(photos("pastor").slice(0, 1)).map(function (p) { return img(p.image, f("site", S, "pastor") + " 담임목사 " + p.caption); })[0] || h("span"),
-      h("div", {}, h("p", { "class": "motto", text: f("site", S, "motto") }), paras(f("site", S, "greeting")), h("p", { "class": "sign", text: "담임 " + f("site", S, "pastor") + " 목사" })))));
+      h("div", {}, h("p", { "class": "motto", text: f("site", S, "motto") }), greeting(f("site", S, "greeting")), h("p", { "class": "sign", text: "담임 " + f("site", S, "pastor") + " 목사" })))));
     add(m, sect("담임목사", "pastor", creed("pastor"), photos("pastor").length > 1 ? gallery(rowsOf(photos("pastor").slice(1))) : null));
     add(m, sect("", "direction", creed("about")));
-    add(m, sect("우리 교회", "about", paras(f("site", S, "about")), h("h3", { text: "교회의 목적" }), paras(f("site", S, "purpose")), h("h3", { text: "교단" }), h("p", { text: f("site", S, "denomination") })));
+    add(m, sect("번덕뜰교회", "about", paras(f("site", S, "about")), h("h3", { text: "교회의 목적" }), paras(f("site", S, "purpose")), h("h3", { text: "교단" }), denomination()));
     add(m, sect("사진으로 보는 교회", "photos", gallery(rowsOf(photos("about")))));
   };
   P.worship = function (m) {
@@ -677,7 +696,9 @@
     add(m, head(f("camps", c, "name"), code === "family" ? "camp" : code));
     var purpose = String(f("camps", c, "purpose")).split("\n").filter(Boolean);
     var ask = function () { return h("p", { "class": "btns topask" }, A("apply.html#" + code, { "class": "btn big", text: "신청하기" }), A("tel:" + f("site", S, "phone"), { "class": "btn big ghost", text: "전화 문의" }), A("sms:" + f("site", S, "phone"), { "class": "btn big ghost", text: "문자 문의" })); };
-    add(m, sect("", "statement", campFilm(c, creed(code))));
+    var film = movie(f("camps", c, "film"), f("camps", c, "filmPoster"), f("camps", c, "name") + " 영상");
+    if (film) add(m, sect("", "movie", film));
+    add(m, sect("", "statement", creed(code)));
     add(m, sect(f("camps", c, "intro"), "intro", ask(), code === "family" && purpose.length ? h("div", { "class": "gospel" }, h("strong", { text: purpose[0] }), purpose.slice(1).map(function (t) { return h("p", { text: t }); })) : paras(purpose.join("\n")), purpose.length ? null : h("p", {}, A("about.html#about", { text: "번덕뜰교회 소개 보기" }))));
     var steps = String(f("camps", c, "steps")).split("→").map(function (x) { return x.trim(); }).filter(Boolean);
     add(m, sect("참가 방법 " + steps.length + "단계", "steps", h("ol", { "class": "steps" }, steps.map(function (t, i) { return h("li", {}, h("b", { text: String(i + 1) }), h("span", { text: t })); }))));
@@ -700,14 +721,20 @@
     add(m, sect("캠프 소식", null, h("ul", { "class": "ncards" }, news.map(newsCard)),
       h("p", { "class": "more" }, A("campnews.html", { text: "더 보기 ▸" }))));
   }
-  /* the camp's own film beside the statement and verse; without a film they stay as they were */
-  function campFilm(c, words) {
-    var film = f("camps", c, "film"), poster = f("camps", c, "filmPoster");
-    if (!film || !src(film)) return words;
-    var v = h("video", { src: src(film), poster: src(poster), controls: true, playsinline: true, preload: "none", "aria-label": f("camps", c, "name") + " 영상" });
-    v.muted = true;
-    var big = h("button", { type: "button", "class": "btn ghost", text: "크게 보기", onclick: function () { v.pause(); lightbox([{ image: poster, video: film, caption: f("camps", c, "name") + " 영상" }], 0, this); } });
-    return h("div", { "class": "campintro" }, words, h("figure", { "class": "campfilm" }, v, big));
+  /* one film made from a page's photos and clips, first under the header picture. It starts by itself only without sound;
+     not at all for a visitor who asked for less motion or data: then the poster stands still. */
+  function movie(film, poster, name) {
+    if (!film || !src(film)) return null;
+    var still = window.matchMedia("(prefers-reduced-motion:reduce)").matches || (navigator.connection && navigator.connection.saveData) || window.matchMedia("(prefers-reduced-data:reduce)").matches;
+    var v = h("video", { "class": "pagemovie", src: src(film), poster: src(poster), controls: true, playsinline: true, preload: still ? "none" : "metadata", "aria-label": name });
+    v.muted = true; v.defaultMuted = true;
+    if (!still) { v.autoplay = true; v.addEventListener("loadedmetadata", function () { if (v.paused && v.currentTime === 0) v.play().catch(function () {}); }, { once: true }); }
+    var sound = h("button", { type: "button", "class": "btn big", "data-video": "film", text: "소리 켜고 처음부터 보기", onclick: function () {
+      document.dispatchEvent(new Event("bdt-sound"));                       /* the page music stops first */
+      v.currentTime = 0; v.muted = false; v.play().catch(function () {});
+    } });
+    var big = h("button", { type: "button", "class": "btn ghost", "data-video": "big", text: "크게 보기", onclick: function () { v.pause(); lightbox([{ image: poster, video: film, caption: name }], 0, this); } });
+    return h("figure", { "class": "moviebox" }, v, h("p", { "class": "btns" }, sound, big));
   }
   P.camp = function (m) { campPage(m, "family"); };
   P.healing = function (m) { campPage(m, "healing"); };
@@ -908,7 +935,7 @@
   function keyParagraphs(main) {
     if (PAGE === "privacy" || PAGE === "consent") return;
     [].forEach.call(main.querySelectorAll("section"), function (s) {
-      var p = [].filter.call(s.querySelectorAll("p"), function (x) { return !x.closest("form,table,.preview,.consent,figure,.gcap,.newsbox,.bbody") && !/\b(btns|count|more|motto|sign|maychange|copy)\b/.test(x.className) && x.textContent.trim().length >= 20; })[0];
+      var p = [].filter.call(s.querySelectorAll("p"), function (x) { return !x.closest("form,table,.preview,.consent,figure,.gcap,.newsbox,.bbody,.greet") && !/\b(btns|count|more|motto|sign|maychange|copy)\b/.test(x.className) && x.textContent.trim().length >= 20; })[0];
       if (p) p.classList.add("key");
     });
   }

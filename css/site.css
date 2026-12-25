@@ -129,6 +129,15 @@ ul,ol{margin:0;padding:0;list-style:none}
 .split{display:grid;grid-template-columns:300px minmax(0,1fr);gap:34px;align-items:start}
 .motto{font-weight:800;color:var(--p-indigo);font-size:1.25rem}
 .sign{font-weight:800}
+.greet strong,.greet span{display:block}
+.denom{display:inline-flex;align-items:center;gap:12px;margin:0;color:#0d1722;text-decoration:none;text-align:left}
+.denom img{width:104px;height:104px;flex:none}
+.dtext .dpre,.dtext b,.dtext .den,.dtext small{display:block;word-break:keep-all}
+.dtext .dpre{color:#1b4575;font-weight:700}
+.dtext b{color:#0d1722;font-size:1.3em;line-height:1.35}
+.dtext .den{color:#2a6a9e;font-size:17px;line-height:1.35}
+.dtext small{font-size:17px;font-weight:700;color:#1b4575;text-decoration:underline}
+@media(max-width:420px){.denom{gap:10px}.denom img{width:84px;height:84px}}
 .verse{margin:0;border-left:6px solid var(--p-indigo);background:var(--p-lav);padding:22px 26px;font-size:1.15rem}
 .verse p{margin:0 0 6px}.verse cite{font-style:normal;color:var(--p-grey);font-size:17px}
 .times{width:100%;border-collapse:collapse;border-top:2px solid var(--p-navy)}
@@ -348,12 +357,9 @@ main p.key{font-weight:800}
 .tiles li{display:flex}.tiles a{height:auto;min-height:128px;width:100%;text-align:center;word-break:keep-all;padding-top:12px;padding-bottom:12px}
 
 /* r14: camp film, upright, near the top right */
-.campintro{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:32px;align-items:center}
-.campintro .creed{margin:0 auto;width:100%}
-.campfilm{margin:0;text-align:center}
-.campfilm video{display:block;width:100%;height:auto;aspect-ratio:608/1080;background:#000;border-radius:10px}
-.campfilm .btn{margin-top:10px}
-@media(max-width:800px){.campintro{grid-template-columns:minmax(0,1fr)}.campfilm{width:80%;margin:0 auto}}
+.moviebox{max-width:960px;margin:0 auto;text-align:center}
+.moviebox video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000;border-radius:10px}
+.moviebox .btns{justify-content:center;margin-top:12px}
 
 /* r14: background music button, top right of the banner / page head */
 #main{position:relative}

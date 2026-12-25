@@ -23,7 +23,7 @@
   "privacyLine": "번덕뜰캠프: 참가 인원, 보호자 동반 여부.",
   "extraForm": "",
   "extraFormLabel": "",
-  "film": "",
-  "filmPoster": ""
+  "film": "media/camp-film.mp4",
+  "filmPoster": "img/camp-film.webp"
  }
 ]

@@ -195,7 +195,8 @@
   "place": "camp",
   "group": "동물 친구들",
   "video": "media/film-piglet.mp4",
-  "focus": "50% 45%"
+  "focus": "50% 45%",
+  "hidden": true
  },
  {
   "id": "p49",
@@ -213,7 +214,8 @@
   "place": "camp",
   "group": "식사",
   "video": "media/film-table.mp4",
-  "focus": ""
+  "focus": "",
+  "hidden": true
  },
  {
   "id": "p55",

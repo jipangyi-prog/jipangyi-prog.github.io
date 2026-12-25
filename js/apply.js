@@ -207,12 +207,13 @@
       var appAt = 0, leftAt = 0;
       function unload(ev) { if (Date.now() - appAt > 2000) { ev.preventDefault(); ev.returnValue = ""; } }      /* not for the SMS, mail or phone app */
       function unsent(yes) { window[yes ? "addEventListener" : "removeEventListener"]("beforeunload", unload); }
+      function typed() { return [].some.call(form.querySelectorAll("input,textarea"), function (el) { return el.type === "checkbox" || el.type === "radio" ? el.checked : el.value !== ""; }); }
       document.addEventListener("click", function (ev) { if (ev.target.closest && ev.target.closest('a[href^="sms:"],a[href^="mailto:"],a[href^="tel:"]')) appAt = Date.now(); }, true);
-      form.addEventListener("input", function () { unsent(true); });
-      form.addEventListener("change", function () { unsent(true); });
+      form.addEventListener("input", function () { unsent(typed()); });
+      form.addEventListener("change", function () { unsent(typed()); });
       window.addEventListener("pagehide", function () { leftAt = Date.now(); });
-      [bIos, bAnd, bMail].forEach(function (b) { if (b) b.addEventListener("click", function (ev) { if (guard(ev)) unsent(false); }); });
-      bCopy.addEventListener("click", function (ev) { if (guard(ev)) { unsent(false); ui.copy(preview.textContent, msg); } });
+      [bIos, bAnd, bMail].forEach(function (b) { if (b) b.addEventListener("click", function (ev) { guard(ev); }); });
+      bCopy.addEventListener("click", function (ev) { if (guard(ev)) ui.copy(preview.textContent, msg).then(function (done) { if (done) unsent(false); }); });
       form.addEventListener("submit", function (ev) { ev.preventDefault(); });
       form.addEventListener("input", function (ev) { if (ev.target.name) touched[ev.target.name] = true; update(); });
       form.addEventListener("change", function (ev) {

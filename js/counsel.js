@@ -52,8 +52,7 @@
     var text = "";
     var copy = h("button", { type: "button", "class": "btn ghost send", text: "내용 복사", onclick: function () {
       if (!text) return;
-      unsent(false);
-      var done = function () { copied.textContent = "복사했습니다."; };
+      var done = function () { unsent(false); copied.textContent = "복사했습니다."; };
       if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, function () { copied.textContent = "복사하지 못했습니다. 아래 글을 길게 눌러 복사해 주세요."; });
       else copied.textContent = "아래 글을 길게 눌러 복사해 주세요.";
     } });
@@ -89,11 +88,11 @@
     var appAt = 0, leftAt = 0;
     function unload(ev) { if (Date.now() - appAt > 2000) { ev.preventDefault(); ev.returnValue = ""; } }      /* not for the SMS, mail or phone app */
     function unsent(yes) { window[yes ? "addEventListener" : "removeEventListener"]("beforeunload", unload); }
+    function typed() { return [].some.call(form.querySelectorAll("input,textarea"), function (el) { return el.type === "checkbox" || el.type === "radio" ? el.checked : el.value !== ""; }); }
     document.addEventListener("click", function (ev) { if (ev.target.closest && ev.target.closest('a[href^="sms:"],a[href^="mailto:"],a[href^="tel:"]')) appAt = Date.now(); }, true);
-    form.addEventListener("input", function () { unsent(true); });
-    form.addEventListener("change", function () { unsent(true); });
+    form.addEventListener("input", function () { unsent(typed()); });
+    form.addEventListener("change", function () { unsent(typed()); });
     window.addEventListener("pagehide", function () { leftAt = Date.now(); });
-    [sms, byMail].forEach(function (b) { if (b) b.addEventListener("click", function () { if (text) unsent(false); }); });
     form.addEventListener("submit", function (ev) { ev.preventDefault(); });
     window.addEventListener("pageshow", function (ev) { if (ev.persisted && Date.now() - leftAt >= 600000) { form.reset(); copied.textContent = ""; unsent(false); update(); } });
     add(m, sect("목사님과 만나기", "ask", h("p", { text: "신앙의 고민, 심방, 가정예배, 기도가 필요할 때 언제든 요청해 주세요. 아래 내용을 적으면 휴대전화에 문자가 만들어집니다. 이 홈페이지에는 아무것도 저장되지 않습니다." }), form, out));

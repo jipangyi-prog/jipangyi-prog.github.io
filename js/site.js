@@ -347,7 +347,8 @@
   }
   function copy(text, msg) {
     var ok = function () { msg.textContent = " 복사했습니다."; }, no = function () { msg.textContent = " 복사하지 못했습니다. 직접 적어 주세요."; };
-    if (navigator.clipboard) navigator.clipboard.writeText(text).then(ok, no); else no();
+    if (navigator.clipboard) return navigator.clipboard.writeText(text).then(function () { ok(); return true; }, function () { no(); return false; });
+    no(); return Promise.resolve(false);
   }
   function ytFrame(url, title) {
     if (FILE) return h("a", { "class": "btn ytout", href: url.replace("www.youtube-nocookie.com/embed/videoseries?list=", "www.youtube.com/playlist?list=").replace("www.youtube-nocookie.com/embed/", "www.youtube.com/watch?v=").replace(/[?&]autoplay=1/, ""), target: "_blank", rel: "noopener", text: "유튜브에서 보기: " + title });

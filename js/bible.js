@@ -18,6 +18,64 @@
     if (i < 0 && m[1].length > 1) for (var k = 0; k < NAMES.length && i < 0; k++) if (NAMES[k].indexOf(m[1]) === 0) i = k;
     return i < 0 ? null : { book: i + 1, ch: Number(m[2]), v: m[3] ? Number(m[3]) : 0 };
   }
+  function bookOf(name) {
+    var i = ABBR.indexOf(name);
+    if (i < 0) i = NAMES.indexOf(name);
+    if (i < 0 && name.length > 1) for (var k = 0; k < NAMES.length && i < 0; k++) if (NAMES[k].indexOf(name) === 0) i = k;
+    return i + 1;
+  }
+  /* every verse a reference names: "시73:25-28", "창1", "히8-10", "누가복음 2:8~14", "눅 2장 11절", "요 3:16~4:2"
+     -> {book, c1, v1, c2, v2} (v1 0: whole chapters) or null */
+  function cite(text) {
+    var m = /^\s*([가-힣]+)\s*(\d+)(.*)$/.exec(String(text || ""));
+    if (!m) return null;
+    var book = bookOf(m[1]), rest = m[3].replace(/[\s절]/g, "").replace(/[~–]/g, "-").replace(/[장편](?=\d)/g, ":").replace(/[장편]/g, "").replace(/：/g, ":"), x;
+    if (!book) return null;
+    var c = Number(m[2]);
+    if (rest === "") return { book: book, c1: c, v1: 0, c2: c, v2: 0 };
+    if ((x = /^-(\d+)$/.exec(rest))) return Number(x[1]) >= c ? { book: book, c1: c, v1: 0, c2: Number(x[1]), v2: 0 } : null;
+    if (!(x = /^:(\d+)(?:-(?:(\d+):)?(\d+))?$/.exec(rest))) return null;
+    var v1 = Number(x[1]), c2 = x[2] ? Number(x[2]) : c, v2 = x[3] ? Number(x[3]) : v1;
+    return c2 > c || (c2 === c && v2 >= v1) ? { book: book, c1: c, v1: v1, c2: c2, v2: v2 } : null;
+  }
+  function label(q) {
+    var w = q.book === 19 ? "편" : "장", head = NAMES[q.book - 1] + " " + q.c1;
+    if (!q.v1) return head + (q.c2 > q.c1 ? "~" + q.c2 : "") + w;
+    if (q.c2 > q.c1) return head + w + " " + q.v1 + "절~" + q.c2 + w + " " + q.v2 + "절";
+    return head + w + " " + q.v1 + (q.v2 > q.v1 ? "~" + q.v2 : "") + "절";
+  }
+  /* the references inside running text become links; not one letter of the words changes */
+  var LONGFIRST = NAMES.concat(["마태", "마가", "누가"]).sort(function (a, b) { return b.length - a.length; }).join("|");
+  var SHORT = ABBR.slice().sort(function (a, b) { return b.length - a.length; }).join("|");
+  var SPAN = "(?:\\s?[~\\-–]\\s?(?:\\d+\\s?:\\s?)?\\d+)?";
+  var FOUND = new RegExp("(^|[^가-힣])((?:(?:" + LONGFIRST + ")\\s?\\d+(?:\\s?[:：]\\s?\\d+" + SPAN + "|\\s?[장편](?:\\s?\\d+" + SPAN + "\\s?절)?)" +
+    "|(?:" + SHORT + ")\\s?\\d+(?:\\s?[:：]\\s?\\d+" + SPAN + "|[장편](?:\\s?\\d+" + SPAN + "\\s?절)?))(?:\\s?(?:,|과|와)\\s?\\d+(?:\\s?[~\\-–]\\s?\\d+)?(?:절|(?![\\d:장편가-힣])))*)", "g");
+  function refLink(shown, ref) {
+    var q = cite(ref), a = document.createElement(q ? "a" : "span");
+    if (q) { a.className = "vref"; a.href = href({ book: q.book, ch: q.c1, v: q.v1 }); a.setAttribute("data-cite", ref); }
+    a.textContent = shown;
+    return a;
+  }
+  function mark(root) {
+    var walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), nodes = [], node;
+    while ((node = walk.nextNode())) if (!node.parentNode.closest("a,button,textarea,.vbox")) nodes.push(node);
+    nodes.forEach(function (n) {
+      var t = n.nodeValue, m, last = 0, out = document.createDocumentFragment();
+      FOUND.lastIndex = 0;
+      while ((m = FOUND.exec(t))) {
+        var at = m.index + m[1].length, parts = m[2].split(/(\s?(?:,|과|와)\s?)/), head = /^(.*?\d+\s?(?:[:：]|[장편])\s?)/.exec(parts[0]);
+        out.appendChild(document.createTextNode(t.slice(last, at)));
+        parts.forEach(function (p, i) {
+          if (i % 2) out.appendChild(document.createTextNode(p));
+          else out.appendChild(refLink(p, i ? (head ? head[1] : "") + p : p));
+        });
+        last = at + m[2].length;
+      }
+      if (!last) return;
+      out.appendChild(document.createTextNode(t.slice(last)));
+      n.parentNode.replaceChild(out, n);
+    });
+  }
   function href(p) { return "bible.html#" + encodeURIComponent(ABBR[p.book - 1] + p.ch + (p.v ? ":" + p.v : "")); }
 
   /* a reading line of the bulletin ("이사야 7·9장, 미가 5장, 요한계시록 21~22장") -> the same words, each chapter a link */
@@ -44,7 +102,7 @@
     out.push(text.slice(last));
     return out.filter(Boolean);
   }
-  window.BDT_BIBLE = { place: place, href: href, linked: linked, outside: OUTSIDE };
+  window.BDT_BIBLE = { place: place, cite: cite, label: label, href: href, linked: linked, mark: mark, box: box, outside: OUTSIDE };
 
   /* ---------- this browser only ---------- */
   var mem = {};
@@ -90,7 +148,9 @@
     script("bible/index.js").then(function () { reader(view, ui, window.BDT_INDEX); }).catch(function () { view.textContent = ""; off(); });
   };
 
-  function reader(view, ui, index) {
+  /* nav: where the reader is and how it moves. Without it the address of the page says so (bible.html);
+     the verse window keeps its own trail and hands in its own. */
+  function reader(view, ui, index, nav) {
     var h = ui.h, add = ui.add, sect = ui.sect;
     var size = Number(load("bdt:bible:size")) || 19;
     var box = h("input", { type: "search", "class": "sinput", "aria-label": "성경 찾기", placeholder: "낱말 또는 장절 (예: 요 3:16, 마태 5)", autocomplete: "off" });
@@ -106,6 +166,7 @@
     add(view, h("section", { "class": "wrap block" }, form, tools, body, h("p", { "class": "bsource", text: "성경: 개역개정 4판" })));
     var turn = 0;                                   /* only the newest request may draw */
     function go(hash) {
+      if (nav) return nav.go(hash);
       var to = hash ? "#" + encodeURIComponent(hash) : "";
       if (location.hash === to) return route();
       if (to) location.hash = to; else { history.pushState(null, "", location.pathname + location.search); route(); }
@@ -161,7 +222,7 @@
           h("p", { "class": "btns own" }, h("button", { type: "button", "class": "textbtn own tochapters", text: b[1] + " 장 고르기", onclick: function () { go(b[0]); } })),
           text, h("label", { "class": "btick own" }, tick, " 이 장을 읽었어요"),
           h("p", { "class": "btns own" }, step(prev, "← 이전 장", "prevch"), step(next, "다음 장 →", "nextch"))]);
-        (mark || body).scrollIntoView({ block: mark ? "center" : "start" });
+        if (nav) nav.show(mark); else (mark || body).scrollIntoView({ block: mark ? "center" : "start" });
       }).catch(fail);
     }
     function search(q) {
@@ -191,10 +252,38 @@
         })));
       }).catch(fail);
     }
+    /* only the verses a proof text names, whole, under the book's full name */
+    function cited(ref) {
+      var q = cite(ref), mine = ++turn;
+      if (!q) return list();
+      var b = index[q.book - 1];
+      add(clear(), h("p", { text: "불러오는 중입니다…" }));
+      book(q.book).then(function (chs) {
+        if (mine !== turn) return;
+        clear();
+        var text = h("div", { "class": "btext vcited" }), found = 0;
+        for (var c = q.c1; c <= q.c2 && c <= b[2]; c++) {
+          if (q.c2 > q.c1) add(text, h("h3", { "class": "vch", text: b[1] + " " + c + (q.book === 19 ? "편" : "장") }));
+          chs[c - 1].forEach(function (row) {
+            var s = split(row[1]), a = parseInt(row[0], 10), z = Number(String(row[0]).split("-").pop());
+            if (!s.words || !row[0]) return;
+            if (q.v1 && ((c === q.c1 && z < q.v1) || (c === q.c2 && a > q.v2))) return;
+            found += 1;
+            add(text, h("p", { "class": "bv" }, h("sup", { text: row[0] + " " }), s.words));
+          });
+        }
+        add(body, [h("h2", { text: label(q) }), found ? text : h("p", { role: "alert", text: "이 구절을 찾지 못했습니다." }),
+          h("p", { "class": "btns own" }, h("button", { type: "button", "class": "btn own vmore", text: "앞뒤 보기", onclick: function () { go(b[0] + q.c1 + (q.v1 ? ":" + q.v1 : "")); } }))]);
+        if (nav) nav.show(null);
+      }).catch(fail);
+    }
     function route() {
       turn += 1;
       var raw = "";
-      try { raw = decodeURIComponent(location.hash.slice(1)); } catch (e) { /* not an address of ours */ }
+      if (nav) raw = nav.hash();
+      else try { raw = decodeURIComponent(location.hash.slice(1)); } catch (e) { /* not an address of ours */ }
+      if (raw.indexOf("r:") === 0) return cited(raw.slice(2));
+      if (raw.indexOf("q:") === 0) { box.value = raw.slice(2); return search(raw.slice(2)); }
       var i = index.map(function (b) { return b[0]; }).indexOf(raw);
       if (i >= 0) return chapters(i + 1);
       var p = /^\D+\d+(:\d+)?$/.test(raw) ? place(raw.replace(/^(\D+)/, "$1 ")) : null;
@@ -209,10 +298,90 @@
       if (p) go(index[p.book - 1][0] + p.ch + (p.v ? ":" + p.v : ""));
       else if (i >= 0) go(index[i][0]);
       else if (q.length < 2) add(clear(), h("p", { role: "status", text: "두 글자 이상 적어 주세요." }));
+      else if (nav) go("q:" + q);                        /* in the window a search is a step one can come back to */
       else search(q);
     });
-    window.addEventListener("hashchange", route);
-    window.addEventListener("popstate", route);
+    if (!nav) {
+      window.addEventListener("hashchange", route);
+      window.addEventListener("popstate", route);
+    }
     route();
+    return route;
+  }
+
+  /* ---------- 번덕뜰성경: a button that is always there, and a window that leaves the page usable ---------- */
+  var BOOKPIC = '<svg viewBox="0 0 48 40" width="34" height="28" aria-hidden="true"><path d="M24 8C19 3 10 3 3 5v29c7-2 16-2 21 3 5-5 14-5 21-3V5C38 3 29 3 24 8Z" fill="#fff" stroke="#13347f" stroke-width="3" stroke-linejoin="round"/>' +
+    '<path d="M24 8v29" stroke="#13347f" stroke-width="2.5"/><path d="M13 11v15M8 16h10" stroke="#b8860b" stroke-width="3" stroke-linecap="round"/><path d="M29 13h11M29 19h11M29 25h8" stroke="#13347f" stroke-width="2" stroke-linecap="round"/></svg>';
+  var made = null;
+  function box(ui) {
+    if (made || !ui.bibleOn) return;                     /* switched off: no button, no window, references stay plain words */
+    var h = ui.h, add = ui.add, stack = [], pos = -1, open = false, route = null, from = null;
+    var btn = h("button", { type: "button", "class": "vbtn own", "aria-label": "번덕뜰성경 열기" });
+    btn.innerHTML = BOOKPIC + "<span>번덕뜰성경</span>";
+    var back = h("button", { type: "button", "class": "vback", text: "← 이전으로" });
+    var shut = h("button", { type: "button", "class": "vshut", text: "✕ 닫기" });
+    var view = h("div", { "class": "bible" });
+    var scroller = h("div", { "class": "vscroll" }, view);
+    var win = h("section", { "class": "vbox own", role: "dialog", "aria-label": "번덕뜰성경", hidden: true },
+      h("div", { "class": "vbar" }, back, h("strong", { text: "번덕뜰성경" }), shut), scroller);
+    add(document.body, [btn, win]);
+    document.body.classList.add("has-vbtn");
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";      /* the page stays where it is on Back */
+
+    var nav = {
+      hash: function () { return stack[pos] || ""; },
+      go: function (hash) { step(hash); },
+      show: function (mark) { scroller.scrollTop = mark ? Math.max(0, mark.offsetTop - scroller.clientHeight / 3) : 0; }
+    };
+    function draw() {
+      if (route) return route();
+      view.textContent = "불러오는 중입니다…";
+      script("bible/index.js").then(function () { if (!route) { view.textContent = ""; route = reader(view, ui, window.BDT_INDEX, nav); } })
+        .catch(function () { view.textContent = "성경 글을 불러오지 못했습니다. 인터넷을 확인한 뒤 다시 눌러 주세요."; });
+    }
+    function reveal() {
+      if (open) return;
+      open = true; win.hidden = false; btn.setAttribute("aria-expanded", "true");
+      shut.focus({ preventScroll: true });
+    }
+    function hide() {
+      if (!open) return;
+      open = false; win.hidden = true; btn.setAttribute("aria-expanded", "false");
+      if (from && document.contains(from)) from.focus({ preventScroll: true });
+    }
+    /* each step is one entry of the browser's history (the address does not change), so the phone's Back button
+       and "이전으로" are the same thing, and nothing on the page is loaded again */
+    function step(hash) {
+      if (open && stack[pos] === hash) return draw();
+      pos = open ? pos + 1 : 0;
+      stack = stack.slice(0, pos).concat(hash);
+      history.pushState({ bw: pos }, "");
+      reveal(); draw();
+    }
+    function close() {
+      var n = pos + 1;
+      hide();
+      if (history.state && typeof history.state.bw === "number" && n > 0) history.go(-(history.state.bw + 1));
+    }
+    window.addEventListener("popstate", function (ev) {
+      var s = ev.state;
+      if (s && typeof s.bw === "number" && stack[s.bw] !== undefined) { pos = s.bw; reveal(); draw(); }
+      else hide();
+    });
+    back.addEventListener("click", function () { history.back(); });
+    shut.addEventListener("click", close);
+    document.addEventListener("keydown", function (ev) { if (open && ev.key === "Escape") close(); });
+    btn.addEventListener("click", function () { if (open) return close(); from = btn; step(""); });
+    document.addEventListener("click", function (ev) {
+      var a = ev.target.closest && ev.target.closest('a[href^="bible.html#"]');
+      if (!a || win.contains(a) || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
+      ev.preventDefault();
+      var said = a.getAttribute("data-cite") || (cite(a.textContent) ? a.textContent : "");
+      var at = "";
+      try { at = decodeURIComponent(a.getAttribute("href").split("#")[1] || ""); } catch (e) { /* not an address of ours */ }
+      from = a;
+      step(said ? "r:" + said : at);
+    });
+    made = win;
   }
 })();

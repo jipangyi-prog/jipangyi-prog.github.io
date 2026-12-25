@@ -24,6 +24,7 @@
   window.BDT_PAGES.theology = function (m, ui) {
     var h = ui.h, add = ui.add, sect = ui.sect, D = window.BDT_CAT, B = window.BDT_BIBLE;
     add(m, ui.head("신학공부"));
+    if (B) B.box(ui);
     if (!D) { add(m, sect("", null, h("p", { role: "alert", text: "공부 자료를 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요." }))); return; }
     var by = {};
     ["sc", "lc"].forEach(function (k) { by[k] = {}; D.list[k].forEach(function (x) { by[k][x.n] = x; }); });
@@ -35,8 +36,8 @@
       });
     }));
     var bar = h("div", { "class": "tabs own", role: "tablist" }), body = h("div", { "class": "catbody" });
-    add(m, h("section", { "class": "wrap block" }, ui.catMark ? h("p", { "class": "catmark", text: D.mark }) : null,
-      h("p", { "class": "lead", text: "웨스트민스터 소요리문답(107문)과 대요리문답(196문)을 문제를 풀며 배웁니다. 푼 기록은 이 휴대전화(브라우저)에만 남습니다." }), files, bar, body));
+    add(m, h("section", { "class": "wrap block" }, h("h2", { text: "교리공부" }), h("h3", { text: "웨스트민스터 소요리문답 & 대요리문답" }), ui.catMark ? h("p", { "class": "catmark", text: D.mark }) : null,
+      h("p", { "class": "lead", text: "웨스트민스터 소요리문답(107문)과 대요리문답(196문)을 문제를 풀며 배웁니다. 푼 기록은 이 휴대전화(브라우저)에만 남습니다." }), ui.bibleOn || !B ? null : h("p", { "class": "btns own" }, ui.A(B.outside, { "class": "btn ghost", target: "_blank", rel: "noopener", text: "온라인 성경 읽기" })), files, bar, body));
 
     ["sc", "lc"].forEach(function (k) {
       add(bar, h("button", { type: "button", role: "tab", "class": "tab", "data-book": k, text: NAME[k] + " " + D.list[k].length + "문", onclick: function () { kind = k; save("bdt:cat:book", k); home(); } }));
@@ -82,8 +83,8 @@
     function refs(x) {
       if (!x.r.length) return null;
       return h("p", { "class": "catrefs" }, h("b", { text: "근거 말씀 " }), x.r.map(function (r, i) {
-        var p = ui.bibleOn && B ? B.place(r.replace(/-\d+$/, "")) : null;
-        return [i ? ", " : "", p ? ui.A(B.href(p), { text: r }) : r];
+        var p = ui.bibleOn && B ? B.cite(r) : null;
+        return [i ? ", " : "", p ? ui.A(B.href({ book: p.book, ch: p.c1, v: p.v1 }), { "class": "vref", text: r }) : r];
       }));
     }
 

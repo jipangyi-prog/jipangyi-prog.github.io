@@ -642,7 +642,7 @@
   };
   P.about = function (m) {
     add(m, head("교회소개"));
-    var about = movie(f("site", S, "aboutFilm"), f("site", S, "aboutFilmPoster"), f("site", S, "name") + " 영상");
+    var about = movie(f("site", S, "aboutFilm"), f("site", S, "aboutFilmPoster"), f("site", S, "name") + " 영상", f("site", S, "aboutSongUrl"), f("site", S, "aboutSongTitle"));
     if (about) add(m, sect("", "movie", about));
     add(m, sect("인사말", "greeting", h("div", { "class": "split" }, rowsOf(photos("pastor").slice(0, 1)).map(function (p) { return img(p.image, f("site", S, "pastor") + " 담임목사 " + p.caption); })[0] || h("span"),
       h("div", {}, h("p", { "class": "motto", text: f("site", S, "motto") }), greeting(f("site", S, "greeting")), h("p", { "class": "sign", text: "담임 " + f("site", S, "pastor") + " 목사" })))));
@@ -723,7 +723,7 @@
   }
   /* one film made from a page's photos and clips, first under the header picture. It starts by itself only without sound;
      not at all for a visitor who asked for less motion or data: then the poster stands still. */
-  function movie(film, poster, name) {
+  function movie(film, poster, name, songUrl, songTitle) {
     if (!film || !src(film)) return null;
     var still = window.matchMedia("(prefers-reduced-motion:reduce)").matches || (navigator.connection && navigator.connection.saveData) || window.matchMedia("(prefers-reduced-data:reduce)").matches;
     var v = h("video", { "class": "pagemovie", src: src(film), poster: src(poster), controls: true, playsinline: true, preload: still ? "none" : "metadata", "aria-label": name });
@@ -734,7 +734,8 @@
       v.currentTime = 0; v.muted = false; v.play().catch(function () {});
     } });
     var big = h("button", { type: "button", "class": "btn ghost", "data-video": "big", text: "크게 보기", onclick: function () { v.pause(); lightbox([{ image: poster, video: film, caption: name }], 0, this); } });
-    return h("figure", { "class": "moviebox" }, v, h("p", { "class": "btns" }, sound, big));
+    var song = songUrl && songTitle && link(songUrl) ? A(songUrl, { target: "_blank", rel: "noopener", text: "찬양 듣기: " + songTitle + " (유튜브)", onclick: function () { v.pause(); } }) : null;
+    return h("figure", { "class": "moviebox" }, v, h("p", { "class": "btns" }, sound, big), song ? h("p", { "class": "songlink" }, song) : null);
   }
   P.camp = function (m) { campPage(m, "family"); };
   P.healing = function (m) { campPage(m, "healing"); };

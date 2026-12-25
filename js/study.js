@@ -15,6 +15,7 @@
     }
     var tabs = [{ key: "now", label: "이번 주", b: view.cur }, { key: "last", label: "지난 주", b: view.last[0] || null }];
     if (view.next.length) tabs.unshift({ key: "next", label: "다음 주일", b: view.next[view.next.length - 1] });
+    if (window.BDT_BIBLE) window.BDT_BIBLE.box(ui);
     if (view.old) tabs.push({ key: "old", label: "가장 최근", b: view.old });
     var wanted = location.hash.slice(1), bar = h("div", { "class": "tabs own", role: "tablist" }), body = h("div", { "class": "studybody" });
     var first = tabs.filter(function (t) { return t.b && (t.b.date === wanted); })[0] || tabs.filter(function (t) { return t.b && t.key !== "next"; })[0] || tabs.filter(function (t) { return t.b; })[0] || tabs[0];
@@ -144,20 +145,27 @@
   }
   function readLinks(ui, text) { return ui.bibleOn && window.BDT_BIBLE ? window.BDT_BIBLE.linked(text, ui) : text; }
 
+  /* our Bible switched off: the references stay plain words and one link leads to the official reading site */
+  function outsideBible(ui) {
+    var B = window.BDT_BIBLE;
+    return ui.bibleOn || !B ? null : ui.h("p", { "class": "btns own" }, ui.A(B.outside, { "class": "btn ghost", target: "_blank", rel: "noopener", text: "온라인 성경 읽기" }));
+  }
+
   /* ---------- one week ---------- */
   function week(body, b, ui, base) {
     var h = ui.h, add = ui.add, sect = ui.sect;
     var ctx = { ui: ui, date: b.date, base: ui.bulletinFor(b), n: 0, progress: function () {} };
     var sermon = part(ctx, b.html.sermon), study = part(ctx, b.html.study), verses = part(ctx, b.html.bible), reading = part(ctx, b.html.reading);
     var questions = questionCards(ctx, study);
-    add(body, sect("", "wk", h("p", { "class": "where", text: ui.md(b.date) + " " + b.name + " " + b.issue }), h("h2", { text: b.title }), h("p", { text: b.ref }),
+    add(body, sect("", "wk", h("div", { "class": "sheethead" }, h("span", { text: "번덕뜰교회 · 성경공부 문제지 · 이름: ______________" })), h("p", { "class": "where", text: ui.md(b.date) + " " + b.name + " " + b.issue }), h("h2", { text: b.title }), h("p", { text: b.ref }),
       h("p", { "class": "btns own" }, h("button", { type: "button", "class": "btn ghost", text: "인쇄하기", onclick: function () { window.print(); } }),
+        h("button", { type: "button", "class": "btn ghost print-q", text: "문제지 인쇄", onclick: function () { printSheet(ui); } }),
         h("button", { type: "button", "class": "btn ghost", text: "내 기록 지우기", onclick: function () { wipe(b, body, ui, base); } })), keepOwn(body, b, ui)));
     add(body, sect("이번 주 공부 순서", "plan", dayPlan(b, ui, questions)));
     add(body, sect("1. 본문 읽기", "step1", h("p", { "class": "guide", text: "본문을 천천히 두 번 읽어 보세요. 마음에 남는 말씀에 잠시 머무르세요." }),
       (b.passages || []).map(function (p) { return h("blockquote", { "class": "passage" }, h("p", { text: p.verses.map(function (v) { return (p.verses.length > 1 ? v[0] + " " : "") + v[1]; }).join(" ") }), h("cite", {}, bibleLink(ui, p.ref))); })));
     add(body, sect("2. 설교 요약과 한 문장", "step2", b.sentence ? h("p", { "class": "sentence", text: b.sentence }) : null, sermon));
-    add(body, sect("3. 질문으로 살피기", "step3", h("p", { "class": "guide", text: "먼저 질문에 스스로 답해 본 뒤에 말씀과 풀이를 열어 보세요." }), verses, study));
+    add(body, sect("3. 질문으로 살피기", "step3", h("p", { "class": "guide", text: "먼저 질문에 스스로 답해 본 뒤에 말씀과 풀이를 열어 보세요." }), outsideBible(ui), verses, study));
     add(body, sect("4. 내 삶에 적용", "step4", h("p", { "class": "guide", text: "오늘 말씀을 따라 이번 주에 실천할 한 가지를 정해 적어 보세요." }), note(ctx, "apply", "", "내 삶에 적용")));
     add(body, sect("5. 기도", "step5", h("p", { "class": "guide", text: "읽은 말씀을 가지고 감사하고, 돌이키고, 구하며 기도하세요. 기도 제목을 적어 두어도 좋습니다." }), note(ctx, "pray", "", "기도")));
     add(body, sect("6. 함께 나누기 (가정·소그룹, 약 40분)", "step6", h("table", { "class": "times" }, h("tbody", {}, [["2분", "시작하는 기도"], ["8분", "본문을 돌아가며 읽기"], ["5분", "한 문장을 읽고 느낀 점 말하기"], ["20분", "질문을 함께 살피기 (먼저 각자 답하고, 그다음 풀이 보기)"], ["5분", "적용할 것을 나누고 서로를 위해 기도하기"]]
@@ -174,6 +182,7 @@
       });
     };
     ctx.progress();
+    if (ui.bibleOn && window.BDT_BIBLE) window.BDT_BIBLE.mark(body);       /* every reference in the bulletin's words opens the window */
   }
   /* each 함께 배우기 question: the question first, a note field, then a button that opens the verses and the explanation */
   function questionCards(ctx, study) {
@@ -203,6 +212,20 @@
         return h("tr", {}, h("th", { scope: "row", text: ui.md(x) }), h("td", {}, reads[x] ? readLinks(ui, reads[x]) : "본문 다시 읽기"),
           h("td", {}, each[k].map(function (q) { return h("button", { type: "button", "class": "textbtn own", text: q + "번", onclick: function () { var t = document.getElementById("q-" + q); if (t) t.scrollIntoView(); } }); })));
       })));
+  }
+  /* the question sheet: every question with its verses, ruled room to answer, and no explanation or summary */
+  function printSheet(ui) {
+    var done = function () { document.body.classList.remove("print-sheet", "refs-only"); window.removeEventListener("afterprint", done); };
+    document.body.classList.add("print-sheet");
+    if (!ui.bibleOn) document.body.classList.add("refs-only");      /* Bible off: the sheet carries the references only */
+    window.addEventListener("afterprint", done);
+    var head = document.querySelector(".sheethead"), logo = head && head.querySelector("img");
+    if (!head || logo) return window.print();
+    logo = new Image();                       /* the logo joins the page only for the sheet: on screen it is in the header already */
+    logo.alt = "";
+    logo.onload = logo.onerror = function () { window.print(); };
+    logo.src = "img/logo.svg";
+    head.insertBefore(logo, head.firstChild);
   }
   function wipe(b, body, ui, base) {
     if (!window.confirm("이 주에 내가 적은 글과 표시를 모두 지울까요?")) return;

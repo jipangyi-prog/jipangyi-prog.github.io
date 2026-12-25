@@ -34,6 +34,8 @@
  "catMark": true,
  "googleVerify": "",
  "naverVerify": "",
- "aboutFilm": "",
- "aboutFilmPoster": ""
+ "aboutFilm": "media/about-film.mp4",
+ "aboutFilmPoster": "img/about-film.webp",
+ "aboutSongTitle": "하나님께서 세상을 사랑하사",
+ "aboutSongUrl": "https://www.youtube.com/watch?v=uI-emyO9qU8"
 }

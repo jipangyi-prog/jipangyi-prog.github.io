@@ -360,6 +360,7 @@ main p.key{font-weight:800}
 .moviebox{max-width:960px;margin:0 auto;text-align:center}
 .moviebox video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000;border-radius:10px}
 .moviebox .btns{justify-content:center;margin-top:12px}
+.songlink{margin:4px 0 0}.songlink a{display:inline-block;padding:10px 4px;text-decoration:underline;text-underline-offset:3px}
 
 /* r14: background music button, top right of the banner / page head */
 #main{position:relative}
@@ -421,3 +422,24 @@ main p.key{font-weight:800}
 .catsaid{font-weight:800;font-size:19px}
 @media print{.catbody .btns,.catfiles,.catbody form{display:none}}
 p.bsource,.catset small,.catrefs{font-size:17px}
+
+/* 번덕뜰성경: the button and the window */
+.vbtn{position:fixed;left:12px;bottom:12px;z-index:60;display:flex;align-items:center;gap:8px;padding:8px 14px 8px 10px;border:2px solid var(--p-indigo);border-radius:30px;background:#fff;color:var(--p-indigo);font-weight:800;font-size:1rem;box-shadow:0 4px 14px rgba(0,0,0,.22);cursor:pointer;font-size:17px}
+.has-vbtn{padding-bottom:76px}
+.vbox{position:fixed;right:16px;bottom:16px;width:75vw;height:75vh;height:75dvh;z-index:70;display:flex;flex-direction:column;background:#fff;color:#111;border:2px solid var(--p-indigo);border-radius:14px;box-shadow:0 10px 40px rgba(0,0,0,.35);overflow:hidden}
+.vbox[hidden]{display:none}
+.vbar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;background:var(--p-indigo);color:#fff}
+.vbar button{border:1px solid #fff;border-radius:8px;background:transparent;color:#fff;font:inherit;font-weight:700;padding:8px 12px;cursor:pointer}
+.vscroll{position:relative;flex:1;overflow:auto;overscroll-behavior:contain;padding-bottom:12px}
+.vbox .wrap{max-width:none;margin:0;padding:12px 16px}
+a.vref{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:800px){.vbox{left:0;right:0;bottom:0;width:100%;border-radius:14px 14px 0 0;border-width:2px 0 0}}
+@media print{.vbtn,.vbox{display:none}.has-vbtn{padding-bottom:0}}
+.sheethead{display:none}
+@media print{body.print-sheet .sheethead{display:flex;align-items:center;gap:10px}body.print-sheet .sheethead img{width:48px;height:48px}
+body.print-sheet .studybody>section:not(#wk):not(#step3),body.print-sheet #wk .records,body.print-sheet #wk .btns,body.print-sheet .q .more>:not(figure),body.print-sheet #step3>.btns,body.print-sheet #step3>.bdpart:first-of-type,body.print-sheet main>.wrap:not(.studybody) .lead{display:none!important}
+body.print-sheet .q .more{display:block!important}
+body.print-sheet.refs-only .q .more blockquote{display:none!important}
+body.print-sheet .mynote textarea{color:transparent;min-height:30mm;border:0;border-bottom:1px solid #999;width:100%;background:repeating-linear-gradient(#fff 0 10mm,#999 10mm calc(10mm + 1px))}
+body.print-sheet .mynote textarea::placeholder{color:transparent}
+@page{margin:14mm 14mm 16mm;@bottom-center{content:counter(page)}}}

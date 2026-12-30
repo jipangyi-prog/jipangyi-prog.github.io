@@ -190,6 +190,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 .consent{background:var(--p-pale);padding:10px 16px;margin:0 0 6px;font-size:17px}
 .consent dt{font-weight:800}.consent dd{margin:0 0 6px}
 .cond:not(:empty){background:var(--p-lav);padding:12px 18px}
+#info .times td,.cond p{white-space:pre-line}
 .need{font-weight:700;color:#b00020}.need.ok{color:#146c2e}
 .preview{white-space:pre-wrap;background:var(--p-pale);border:1px dashed var(--p-grey);padding:14px;font:17px/1.6 var(--sans)}
 .after{font-weight:700}

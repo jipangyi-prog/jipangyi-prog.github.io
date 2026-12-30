@@ -1,5 +1,22 @@
 [
  {
+  "id": "c12",
+  "title": "모닥불의 밤",
+  "date": "2026-09-26",
+  "dateKind": "photo",
+  "camp": "family",
+  "text": "밤에는 모닥불 둘레에 모였습니다.",
+  "photos": [
+   "img/c05.webp",
+   "img/c06.webp",
+   "img/c04.webp"
+  ],
+  "youtube": "",
+  "video": "",
+  "featured": false,
+  "focus": ""
+ },
+ {
   "id": "c11",
   "title": "함께 차린 식탁",
   "date": "2026-08-27",
@@ -8,10 +25,26 @@
   "text": "고기를 굽고 버섯을 다듬어 상을 차렸습니다.",
   "photos": [
    "img/film-table.webp",
-   "img/c22.webp"
+   "img/c14.webp",
+   "img/e08.webp"
   ],
   "youtube": "",
   "video": "media/film-table.mp4",
+  "featured": false,
+  "focus": ""
+ },
+ {
+  "id": "c13",
+  "title": "물놀이",
+  "date": "2026-08-27",
+  "dateKind": "photo",
+  "camp": "family",
+  "text": "물놀이장에서 보낸 시간입니다.",
+  "photos": [
+   "img/c12.webp"
+  ],
+  "youtube": "",
+  "video": "",
   "featured": false,
   "focus": ""
  },
@@ -23,11 +56,12 @@
   "camp": "family",
   "text": "친칠라, 기니피그, 미어캣, 앵무새와 만났습니다.",
   "photos": [
+   "img/c19.webp",
    "img/c18.webp",
-   "img/c07.webp"
+   "img/e05.webp"
   ],
   "youtube": "",
-  "video": "",
+  "video": "media/film-parrot.mp4",
   "featured": true,
   "focus": "50% 55%"
  }

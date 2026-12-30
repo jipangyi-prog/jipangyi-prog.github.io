@@ -443,3 +443,5 @@ body.print-sheet.refs-only .q .more blockquote{display:none!important}
 body.print-sheet .mynote textarea{color:transparent;min-height:30mm;border:0;border-bottom:1px solid #999;width:100%;background:repeating-linear-gradient(#fff 0 10mm,#999 10mm calc(10mm + 1px))}
 body.print-sheet .mynote textarea::placeholder{color:transparent}
 @page{margin:14mm 14mm 16mm;@bottom-center{content:counter(page)}}}
+@media (min-width:701px){body:has(.music-bar) .phead .wrap:has(.once){padding-top:58px}}
+@media (min-width:701px){.notice-card{--film:clamp(200px,calc(100vh - 390px),600px);max-height:calc(100vh - 80px)}.notice-card.film{width:clamp(236px,calc(var(--film) * var(--ar) + 28px),360px)}}

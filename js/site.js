@@ -151,7 +151,7 @@
   function header() {
     MENU[2][1] = campLinks().map(function (x) { return [x[0], x[1]]; }).concat(MENU[2][1]);
     var hd = document.getElementById("hd");
-    var brand = A("index.html", { "class": "brand" }, h("img", { "class": "logo", src: src("img/logo.svg"), alt: "" }), h("span", { text: f("site", S, "name") }));
+    var brand = A("index.html", { "class": "brand" }, h("img", { "class": "logo wide", src: src("img/logo_wide.svg"), alt: f("site", S, "name") }));
     var strip = h("div", { "class": "strip" }, h("div", { "class": "wrap" }, brand,
       A("about.html", { "class": "pill", text: "교회 둘러보기" }),
       h("ul", { "class": "util" },
@@ -251,7 +251,12 @@
     var pic = p ? img(f("photos", p, "image"), f("photos", p, "caption"), false) : null;
     if (pic) {
       var fit = function () {                                    /* slim: a standing picture is also held to the height of the head */
-        var high = window.innerWidth < 700 ? 110 : 160, w = sizeOf(pic, Math.min(Math.floor(window.innerWidth * 0.46), Math.floor(high * pic.naturalWidth / pic.naturalHeight)));
+        var phone = window.innerWidth < 700;
+        if (pic.naturalWidth / pic.naturalHeight < 0.8 && (PAGE === "about" || PAGE === "way") && !key) {           /* D21: only the two pages the owner order named (about; way shares the photo): a standing picture gets a real box (cropped to the middle of the picture), not a thin strip */
+          pic.style.width = Math.min(phone ? 140 : 210, Math.floor(window.innerWidth * 0.4)) + "px"; pic.style.height = (phone ? 150 : 180) + "px";
+          pic.style.objectFit = "cover"; if (!pic.style.objectPosition) pic.style.objectPosition = "50% 68%"; return;
+        }
+        var high = phone ? 110 : 160, w = sizeOf(pic, Math.min(Math.floor(window.innerWidth * 0.46), Math.floor(high * pic.naturalWidth / pic.naturalHeight)));
         if (w) pic.style.width = w + "px";
       };
       whenKnown(pic, fit); window.addEventListener("resize", fit);

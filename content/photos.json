@@ -1,8 +1,8 @@
 [
  {
   "id": "q0",
-  "image": "img/c13.webp",
-  "caption": "창가에서 바라보는 들녘",
+  "image": "img/w02.webp",
+  "caption": "눈 덮인 모닥불 마당",
   "place": "",
   "group": "",
   "video": "",
@@ -10,6 +10,42 @@
  },
  {
   "id": "q1",
+  "image": "img/n16.webp",
+  "caption": "위에서 본 모닥불 마당",
+  "place": "",
+  "group": "",
+  "video": "",
+  "focus": ""
+ },
+ {
+  "id": "q2",
+  "image": "img/e09.webp",
+  "caption": "언덕을 오르며",
+  "place": "",
+  "group": "",
+  "video": "",
+  "focus": ""
+ },
+ {
+  "id": "q3",
+  "image": "img/n07.webp",
+  "caption": "품에 안긴 토끼",
+  "place": "",
+  "group": "",
+  "video": "",
+  "focus": ""
+ },
+ {
+  "id": "q4",
+  "image": "img/c13.webp",
+  "caption": "창가에서 차 한 잔",
+  "place": "",
+  "group": "",
+  "video": "",
+  "focus": ""
+ },
+ {
+  "id": "q5",
   "image": "img/ch-valley.webp",
   "caption": "산 아래 들녘",
   "place": "",
@@ -18,7 +54,7 @@
   "focus": ""
  },
  {
-  "id": "q2",
+  "id": "q6",
   "image": "img/film-tree.webp",
   "caption": "십자가 앞의 성탄 나무 (영상)",
   "place": "",
@@ -27,7 +63,7 @@
   "focus": ""
  },
  {
-  "id": "q3",
+  "id": "q7",
   "image": "img/film-chapel.webp",
   "caption": "비 오는 날의 예배당과 둘레 (영상)",
   "place": "",
@@ -36,40 +72,49 @@
   "focus": ""
  },
  {
-  "id": "p09",
-  "image": "img/pastor.webp",
-  "caption": "말씀을 전하는 모습",
+  "id": "r20-pa1",
+  "image": "img/pa1.webp",
+  "caption": "두 손을 들고 말씀을 전하는 모습",
   "place": "pastor",
   "group": "",
   "video": "",
-  "focus": "전체"
+  "focus": ""
  },
  {
-  "id": "p10",
-  "image": "img/p-veg.webp",
-  "caption": "채소를 앞에 둔 강단",
+  "id": "r20-pa2",
+  "image": "img/pa2.webp",
+  "caption": "강단에서 말씀을 전하는 모습",
   "place": "pastor",
   "group": "",
   "video": "",
-  "focus": "50% 25%"
+  "focus": ""
  },
  {
-  "id": "p11",
-  "image": "img/p-hands.webp",
-  "caption": "두 손을 펴고 말씀을 전하는 모습",
+  "id": "r20-pa3",
+  "image": "img/pa3.webp",
+  "caption": "마이크를 대고 말씀을 전하는 모습",
   "place": "pastor",
   "group": "",
   "video": "",
-  "focus": "50% 40%"
+  "focus": ""
  },
  {
-  "id": "p12",
-  "image": "img/p-face.webp",
-  "caption": "강단에 선 모습",
+  "id": "r20-pa4",
+  "image": "img/pa4.webp",
+  "caption": "환하게 웃는 모습",
   "place": "pastor",
   "group": "",
   "video": "",
-  "focus": "50% 35%"
+  "focus": ""
+ },
+ {
+  "id": "d8-pa5",
+  "image": "img/pa5.webp",
+  "caption": "마이크 앞에서 말씀을 전하는 모습",
+  "place": "pastor",
+  "group": "",
+  "video": "",
+  "focus": ""
  },
  {
   "id": "p13",
@@ -109,12 +154,12 @@
  },
  {
   "id": "p17",
-  "image": "img/ch-anniv.webp",
-  "caption": "창립 3주년 감사예배를 드린 예배당",
+  "image": "img/e03.webp",
+  "caption": "감사예배를 드리는 예배당",
   "place": "about",
   "group": "",
   "video": "",
-  "focus": "50% 30%"
+  "focus": ""
  },
  {
   "id": "p19",
@@ -138,19 +183,10 @@
   "id": "p21",
   "image": "img/ch-gate.webp",
   "caption": "좁은문 아래에 앉은 모습",
-  "place": "about",
+  "place": "about-head",
   "group": "",
   "video": "",
   "focus": ""
- },
- {
-  "id": "p22",
-  "image": "img/ch-home-air.webp",
-  "caption": "하늘에서 본 번덕뜰",
-  "place": "about",
-  "group": "",
-  "video": "",
-  "focus": "50% 60%"
  },
  {
   "id": "p23",
@@ -158,6 +194,15 @@
   "caption": "하늘에서 본 마을",
   "place": "about",
   "group": "",
+  "video": "",
+  "focus": ""
+ },
+ {
+  "id": "p28",
+  "image": "img/e05.webp",
+  "caption": "앵무새와 만나는 손",
+  "place": "camp",
+  "group": "동물 친구들",
   "video": "",
   "focus": ""
  },
@@ -189,6 +234,33 @@
   "focus": "50% 40%"
  },
  {
+  "id": "p35",
+  "image": "img/c19.webp",
+  "caption": "품에 안은 친칠라",
+  "place": "camp",
+  "group": "동물 친구들",
+  "video": "",
+  "focus": "50% 55%"
+ },
+ {
+  "id": "p36",
+  "image": "img/c20.webp",
+  "caption": "손에 올린 기니피그",
+  "place": "camp",
+  "group": "동물 친구들",
+  "video": "",
+  "focus": "50% 55%"
+ },
+ {
+  "id": "p37",
+  "image": "img/c21.webp",
+  "caption": "손 위의 친칠라",
+  "place": "camp",
+  "group": "동물 친구들",
+  "video": "",
+  "focus": "50% 50%"
+ },
+ {
   "id": "p40",
   "image": "img/film-piglet.webp",
   "caption": "아기 돼지 (영상)",
@@ -199,13 +271,68 @@
   "hidden": true
  },
  {
-  "id": "p49",
-  "image": "img/c22.webp",
-  "caption": "숯불 위의 고기",
+  "id": "p41",
+  "image": "img/film-parrot.webp",
+  "caption": "앵무새와 함께 (영상)",
+  "place": "camp",
+  "group": "동물 친구들",
+  "video": "media/film-parrot.mp4",
+  "focus": "50% 45%",
+  "hidden": true
+ },
+ {
+  "id": "p42",
+  "image": "img/c05.webp",
+  "caption": "밤의 모닥불",
+  "place": "camp",
+  "group": "모닥불",
+  "video": "",
+  "focus": ""
+ },
+ {
+  "id": "p43",
+  "image": "img/c04.webp",
+  "caption": "모닥불 둘레에서",
+  "place": "camp",
+  "group": "모닥불",
+  "video": "",
+  "focus": ""
+ },
+ {
+  "id": "p44",
+  "image": "img/c06.webp",
+  "caption": "모닥불 둘레에 앉아",
+  "place": "camp",
+  "group": "모닥불",
+  "video": "",
+  "focus": "50% 65%"
+ },
+ {
+  "id": "p46",
+  "image": "img/c12.webp",
+  "caption": "물놀이장에서 손 흔들기",
+  "place": "camp",
+  "group": "물놀이",
+  "video": "",
+  "focus": "50% 70%"
+ },
+ {
+  "id": "p48",
+  "image": "img/c14.webp",
+  "caption": "함께 다듬는 버섯",
   "place": "camp",
   "group": "식사",
   "video": "",
-  "focus": "50% 50%"
+  "focus": ""
+ },
+ {
+  "id": "p49",
+  "image": "img/e06.webp",
+  "caption": "노을 아래 숯불 위의 고기",
+  "place": "camp",
+  "group": "식사",
+  "video": "",
+  "focus": ""
  },
  {
   "id": "p52",
@@ -218,6 +345,16 @@
   "hidden": true
  },
  {
+  "id": "p54",
+  "image": "img/film-friends.webp",
+  "caption": "입구에서 손 흔들기 (영상)",
+  "place": "camp",
+  "group": "함께 지내는 시간",
+  "video": "media/film-friends.mp4",
+  "focus": "50% 55%",
+  "hidden": true
+ },
+ {
   "id": "p55",
   "image": "img/c13.webp",
   "caption": "창가에서 차 한 잔",
@@ -225,6 +362,16 @@
   "group": "자연",
   "video": "",
   "focus": ""
+ },
+ {
+  "id": "p57",
+  "image": "img/film-hill.webp",
+  "caption": "언덕 오르기 (영상)",
+  "place": "camp",
+  "group": "자연",
+  "video": "media/film-hill.mp4",
+  "focus": "50% 75%",
+  "hidden": true
  },
  {
   "image": "img/p-gallery.webp",
@@ -236,8 +383,8 @@
   "id": "p58"
  },
  {
-  "image": "img/c13.webp",
-  "caption": "창가에서 바라보는 들녘",
+  "image": "img/ch-gate.webp",
+  "caption": "좁은문 아래에 앉은 모습",
   "place": "head-about",
   "group": "",
   "video": "",
@@ -245,8 +392,8 @@
   "id": "p59"
  },
  {
-  "image": "img/chapel-dawn.webp",
-  "caption": "번덕뜰",
+  "image": "img/a01.webp",
+  "caption": "예배당 의자에 앉은 뒷모습",
   "place": "head-worship",
   "group": "",
   "video": "",
@@ -281,8 +428,8 @@
   "id": "p63"
  },
  {
-  "image": "img/ch-anniv.webp",
-  "caption": "창립 감사예배를 드린 예배당",
+  "image": "img/e03.webp",
+  "caption": "감사예배를 드리는 예배당",
   "place": "head-bulletin",
   "group": "",
   "video": "",
@@ -291,7 +438,7 @@
  },
  {
   "image": "img/ch-valley.webp",
-  "caption": "산 아래 들녘",
+  "caption": "저수지와 하늘",
   "place": "head-camp",
   "group": "",
   "video": "",
@@ -317,7 +464,7 @@
   "id": "p67"
  },
  {
-  "image": "img/ch-sunset.webp",
+  "image": "img/d03.webp",
   "caption": "해 질 녘 하늘",
   "place": "head-welcome",
   "group": "",
@@ -326,8 +473,8 @@
   "id": "p68"
  },
  {
-  "image": "img/ch-sunset.webp",
-  "caption": "해 질 녘 하늘",
+  "image": "img/d02.webp",
+  "caption": "저수지와 둑길",
   "place": "head-confirmed",
   "group": "",
   "video": "",
@@ -345,7 +492,7 @@
  },
  {
   "image": "img/ch-air.webp",
-  "caption": "하늘에서 본 마을",
+  "caption": "둑 위를 걷는 사람들",
   "place": "head-apply",
   "group": "",
   "video": "",
@@ -362,8 +509,8 @@
   "id": "p72"
  },
  {
-  "image": "img/c07.webp",
-  "caption": "마당의 거위들",
+  "image": "img/n01.webp",
+  "caption": "저수지 가에 앉은 아이들",
   "place": "head-campnews",
   "group": "",
   "video": "",
@@ -371,8 +518,8 @@
   "id": "p73"
  },
  {
-  "image": "img/ch-anniv.webp",
-  "caption": "창립 감사예배를 드린 예배당",
+  "image": "img/a02.webp",
+  "caption": "창가에 모인 시간",
   "place": "head-study",
   "group": "",
   "video": "",
@@ -381,7 +528,7 @@
  },
  {
   "image": "img/ch-hands.webp",
-  "caption": "십자가 앞에 무릎 꿇고 손을 얹은 두 사람",
+  "caption": "머리에 손을 얹고 기도하는 모습",
   "place": "head-counsel",
   "group": "",
   "video": "",
@@ -396,5 +543,500 @@
   "video": "",
   "focus": "",
   "id": "h-theology"
+ },
+ {
+  "id": "r19-n01",
+  "image": "img/n01.webp",
+  "caption": "함께 둘러앉은 저녁",
+  "place": "camp",
+  "group": "식사",
+  "video": "",
+  "focus": ""
+ },
+ {
+  "id": "r19-n02",
+  "image": "img/n02.webp",
+  "caption": "케이크를 앞에 두고",
+  "place": "camp",
+  "group": "식사",
+  "video": "",
+  "focus": ""
+ },
+ {
+  "id": "r19-n04",
+  "image": "img/e07.webp",
+  "caption": "노을 진 테라스의 저녁 식탁",
+  "place": "camp",
+  "group": "식사",
+  "video": "",
+  "focus": ""
+ },
+ {
+  "id": "r19-n05",
+  "image": "img/e08.webp",
+  "caption": "함께 피자를 만드는 시간",
+  "place": "camp",
+  "group": "식사",
+  "video": "",
+  "focus": ""
+ },
+ {
+  "id": "r19-n06",
+  "image": "img/n06.webp",
+  "caption": "피자 한 입",
+  "place": "camp",
+  "group": "식사",
+  "video": "",
+  "focus": ""
+ },
+ {
+  "id": "r19-w01",
+  "image": "img/w01.webp",
+  "caption": "눈 내린 마당의 해 질 녘",
+  "place": "camp",
+  "group": "겨울",
+  "video": "",
+  "focus": ""
+ },
+ {
+  "id": "r19-w02",
+  "image": "img/w02.webp",
+  "caption": "눈 덮인 모닥불 마당",
+  "place": "camp",
+  "group": "겨울",
+  "video": "",
+  "focus": ""
+ },
+ {
+  "id": "r19-w03",
+  "image": "img/w03.webp",
+  "caption": "눈 쌓인 테라스",
+  "place": "camp",
+  "group": "겨울",
+  "video": "",
+  "focus": ""
+ },
+ {
+  "id": "r19-w04",
+  "image": "img/w04.webp",
+  "caption": "창 너머 겨울 들녘",
+  "place": "camp",
+  "group": "겨울",
+  "video": "",
+  "focus": ""
+ },
+ {
+  "id": "r19-w05",
+  "image": "img/w05.webp",
+  "caption": "눈길 끝의 좁은문",
+  "place": "camp",
+  "group": "겨울",
+  "video": "",
+  "focus": ""
+ },
+ {
+  "id": "r19-w06",
+  "image": "img/w06.webp",
+  "caption": "불 켠 눈길",
+  "place": "camp",
+  "group": "겨울",
+  "video": "",
+  "focus": ""
+ },
+ {
+  "id": "r19-n07",
+  "image": "img/n07.webp",
+  "caption": "품에 안긴 토끼",
+  "place": "camp",
+  "group": "동물 친구들",
+  "video": "",
+  "focus": ""
+ },
+ {
+  "id": "r19-n08",
+  "image": "img/n08.webp",
+  "caption": "토끼를 안고",
+  "place": "camp",
+  "group": "동물 친구들",
+  "video": "",
+  "focus": ""
+ },
+ {
+  "id": "r19-n09",
+  "image": "img/n09.webp",
+  "caption": "강아지들과 함께",
+  "place": "camp",
+  "group": "동물 친구들",
+  "video": "",
+  "focus": ""
+ },
+ {
+  "id": "r19-n10",
+  "image": "img/n10.webp",
+  "caption": "울타리 너머 먹이 주기",
+  "place": "camp",
+  "group": "동물 친구들",
+  "video": "",
+  "focus": ""
+ },
+ {
+  "id": "r19-n11",
+  "image": "img/n11.webp",
+  "caption": "아기 돼지에게 먹이 주기",
+  "place": "camp",
+  "group": "동물 친구들",
+  "video": "",
+  "focus": ""
+ },
+ {
+  "id": "r19-n12",
+  "image": "img/n12.webp",
+  "caption": "불빛 아래 모닥불 마당",
+  "place": "camp",
+  "group": "모닥불",
+  "video": "",
+  "focus": ""
+ },
+ {
+  "id": "r19-n14",
+  "image": "img/e12.webp",
+  "caption": "거위 곁에서 함께",
+  "place": "camp",
+  "group": "함께 지내는 시간",
+  "video": "",
+  "focus": ""
+ },
+ {
+  "id": "r19-n15",
+  "image": "img/e10.webp",
+  "caption": "길을 따라 걷는 사람들",
+  "place": "camp",
+  "group": "함께 지내는 시간",
+  "video": "",
+  "focus": ""
+ },
+ {
+  "id": "r19-n16",
+  "image": "img/n16.webp",
+  "caption": "위에서 본 모닥불 마당",
+  "place": "camp",
+  "group": "함께 지내는 시간",
+  "video": "",
+  "focus": ""
+ },
+ {
+  "id": "r19-n17",
+  "image": "img/e09.webp",
+  "caption": "언덕을 오르며",
+  "place": "camp",
+  "group": "함께 지내는 시간",
+  "video": "",
+  "focus": ""
+ },
+ {
+  "id": "r19-n18",
+  "image": "img/e11.webp",
+  "caption": "저수지 가에 모여",
+  "place": "camp",
+  "group": "함께 지내는 시간",
+  "video": "",
+  "focus": ""
+ },
+ {
+  "id": "r19-n19",
+  "image": "img/n19.webp",
+  "caption": "구름 아래 언덕길",
+  "place": "camp",
+  "group": "자연",
+  "video": "",
+  "focus": ""
+ },
+ {
+  "id": "r19-a01",
+  "image": "img/a01.webp",
+  "caption": "성탄의 예배당",
+  "place": "about",
+  "group": "",
+  "video": "",
+  "focus": ""
+ },
+ {
+  "id": "r19-a02",
+  "image": "img/a02.webp",
+  "caption": "함께 드리는 예배",
+  "place": "about",
+  "group": "",
+  "video": "",
+  "focus": ""
+ },
+ {
+  "id": "r19-a06",
+  "image": "img/e04.webp",
+  "caption": "함께 둘러앉은 시간",
+  "place": "about",
+  "group": "",
+  "video": "",
+  "focus": ""
+ },
+ {
+  "id": "r19-a07",
+  "image": "img/a07.webp",
+  "caption": "눈길 끝의 좁은문",
+  "place": "about",
+  "group": "",
+  "video": "",
+  "focus": ""
+ },
+ {
+  "id": "r20-d03",
+  "image": "img/d03.webp",
+  "caption": "푸른 좁은문",
+  "place": "about",
+  "group": "",
+  "video": "",
+  "focus": ""
+ },
+ {
+  "id": "r20-d01",
+  "image": "img/d01.webp",
+  "caption": "성탄을 맞은 말씀 카드 (누가복음 2:14)",
+  "place": "about",
+  "group": "",
+  "video": "",
+  "focus": ""
+ },
+ {
+  "id": "r20-d02",
+  "image": "img/d02.webp",
+  "caption": "초록 산 아래 저수지와 집",
+  "place": "about",
+  "group": "",
+  "video": "",
+  "focus": ""
+ },
+ {
+  "id": "r20-d04",
+  "image": "img/d04.webp",
+  "caption": "꽃과 나무에 둘러싸인 집",
+  "place": "about",
+  "group": "",
+  "video": "",
+  "focus": ""
+ },
+ {
+  "id": "r20-d05",
+  "image": "img/e01.webp",
+  "caption": "안개 낀 아침 골짜기",
+  "place": "about",
+  "group": "",
+  "video": "",
+  "focus": ""
+ },
+ {
+  "id": "r20-d06",
+  "image": "img/d06.webp",
+  "caption": "하늘에서 본 눈 덮인 모닥불 자리",
+  "place": "about",
+  "group": "",
+  "video": "",
+  "focus": ""
+ },
+ {
+  "id": "r20-d08",
+  "image": "img/d08.webp",
+  "caption": "이사야 53장 5절 말씀 판",
+  "place": "about",
+  "group": "",
+  "video": "",
+  "focus": ""
+ },
+ {
+  "id": "r20-k01",
+  "image": "img/k01.webp",
+  "caption": "피자가 놓인 저녁 식탁",
+  "place": "camp",
+  "group": "식사",
+  "video": "",
+  "focus": ""
+ },
+ {
+  "id": "r20-k02",
+  "image": "img/k02.webp",
+  "caption": "눈 덮인 테라스의 낮",
+  "place": "camp",
+  "group": "겨울",
+  "video": "",
+  "focus": ""
+ },
+ {
+  "id": "r20-k03",
+  "image": "img/k03.webp",
+  "caption": "노을 속에 함께 선 모습",
+  "place": "camp",
+  "group": "자연",
+  "video": "",
+  "focus": ""
+ },
+ {
+  "id": "d8-d09",
+  "image": "img/d09.webp",
+  "caption": "예배당에 앉아 예배드리는 뒷모습",
+  "place": "about",
+  "group": "",
+  "video": "",
+  "focus": ""
+ },
+ {
+  "id": "d8-d10",
+  "image": "img/d10.webp",
+  "caption": "초록 길 끝에 선 좁은문",
+  "place": "about",
+  "group": "",
+  "video": "",
+  "focus": ""
+ },
+ {
+  "id": "d8-d11",
+  "image": "img/d11.webp",
+  "caption": "좁은문으로 들어서는 길",
+  "place": "about",
+  "group": "",
+  "video": "",
+  "focus": ""
+ },
+ {
+  "id": "d8-d12",
+  "image": "img/d12.webp",
+  "caption": "교회 입구의 푸른 집과 하늘",
+  "place": "about",
+  "group": "",
+  "video": "",
+  "focus": ""
+ },
+ {
+  "id": "d8-d13",
+  "image": "img/d13.webp",
+  "caption": "눈 내린 저녁, 불 밝힌 좁은문 길",
+  "place": "about",
+  "group": "",
+  "video": "",
+  "focus": ""
+ },
+ {
+  "id": "d8-d14",
+  "image": "img/d14.webp",
+  "caption": "노을빛 하늘 아래 골짜기",
+  "place": "about",
+  "group": "",
+  "video": "",
+  "focus": ""
+ },
+ {
+  "id": "d8-d15",
+  "image": "img/d15.webp",
+  "caption": "하늘이 비친 저수지",
+  "place": "about",
+  "group": "",
+  "video": "",
+  "focus": ""
+ },
+ {
+  "id": "d8-d16",
+  "image": "img/d16.webp",
+  "caption": "성탄 장식 너머로 보이는 산과 마을",
+  "place": "about",
+  "group": "",
+  "video": "",
+  "focus": ""
+ },
+ {
+  "id": "d8-k04",
+  "image": "img/k04.webp",
+  "caption": "언덕에서 두 팔을 든 모습",
+  "place": "camp",
+  "group": "자연",
+  "video": "",
+  "focus": ""
+ },
+ {
+  "id": "d8-k05",
+  "image": "img/k05.webp",
+  "caption": "저수지 가에서 노는 아이들",
+  "place": "camp",
+  "group": "자연",
+  "video": "",
+  "focus": ""
+ },
+ {
+  "id": "d8-k07",
+  "image": "img/k07.webp",
+  "caption": "고양이와 앵무새",
+  "place": "camp",
+  "group": "동물 친구들",
+  "video": "",
+  "focus": ""
+ },
+ {
+  "id": "d8-k08",
+  "image": "img/k08.webp",
+  "caption": "상자 속 친칠라",
+  "place": "camp",
+  "group": "동물 친구들",
+  "video": "",
+  "focus": ""
+ },
+ {
+  "id": "d8-k09",
+  "image": "img/k09.webp",
+  "caption": "깃털을 고르는 앵무새",
+  "place": "camp",
+  "group": "동물 친구들",
+  "video": "",
+  "focus": ""
+ },
+ {
+  "id": "d8-k10",
+  "image": "img/k10.webp",
+  "caption": "나뭇가지 위의 앵무새",
+  "place": "camp",
+  "group": "동물 친구들",
+  "video": "",
+  "focus": ""
+ },
+ {
+  "id": "d8-k11",
+  "image": "img/k11.webp",
+  "caption": "모닥불 자리가 내려다보이는 언덕",
+  "place": "camp",
+  "group": "자연",
+  "video": "",
+  "focus": ""
+ },
+ {
+  "id": "d8-k12",
+  "image": "img/k12.webp",
+  "caption": "언덕길을 걷는 사람들",
+  "place": "camp",
+  "group": "자연",
+  "video": "",
+  "focus": ""
+ },
+ {
+  "id": "d8-k13",
+  "image": "img/k13.webp",
+  "caption": "모닥불 자리에 모인 사람들",
+  "place": "camp",
+  "group": "자연",
+  "video": "",
+  "focus": ""
+ },
+ {
+  "id": "d8-k14",
+  "image": "img/k14.webp",
+  "caption": "저수지 가를 거니는 사람들",
+  "place": "camp",
+  "group": "자연",
+  "video": "",
+  "focus": ""
  }
 ]

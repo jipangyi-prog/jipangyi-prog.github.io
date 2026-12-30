@@ -664,8 +664,15 @@
   P.tv = function (m) {
     add(m, head("번덕살렘TV"));
     add(m, sect("최신 영상", null, playlist(), h("p", { "class": "btns" }, A(f("site", S, "youtubeUrl"), { "class": "btn", text: "유튜브에서 번덕살렘TV 보기" }))));
+    add(m, sect("번덕뜰소풍", "short", shortFrame("fhqrjSUKxnQ", "번덕뜰소풍")));
     add(m, sect("영상 모음", "archive", h("ul", { "class": "vgrid" }, videos().map(videoCard))));
   };
+  function shortFrame(id, title) {                       /* a vertical YouTube Short: loads late, never plays by itself */
+    var fr = ytFrame("https://www.youtube-nocookie.com/embed/" + id, title);
+    if (FILE) return h("p", { "class": "btns" }, fr);
+    fr.setAttribute("loading", "lazy");
+    return h("div", { "class": "player short" }, fr);
+  }
   P.bulletin = function (m) {
     add(m, head("금주의 주보"));
     var view = weekView(), base = bulletinBase();

@@ -851,7 +851,7 @@
   var WEEKS = null;
   function bulletinBase() { var u = String(f("site", S, "bulletinUrl") || ""); return /^https:\/\//.test(u) ? u.replace(/\/?$/, "/") : ""; }
   function bulletinFor(b) {                              /* weeks kept on this site, the rest on the bulletin site */
-    if (["w/2026-12-25/", "w/2026-12-20/"].indexOf(b.url) >= 0) return new URL(b.url, location.href).href;
+    if (["w/2026-12-27/", "w/2026-12-25/", "w/2026-12-20/"].indexOf(b.url) >= 0) return new URL(b.url, location.href).href;
     var base = bulletinBase(); return base ? base + (b.url || "") : "";
   }
   function day(d) { return d.replace(/-/g, "."); }
